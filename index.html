@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Conceitual Automático</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Mapa Conceitual Automático</h1>
+      <p>Crie mapas com conceitos curtos, verbos de ligação e linha de raciocínio.</p>
+    </div>
+    <div class="header-actions">
+      <button id="btnExample" class="btn ghost">Carregar exemplo</button>
+      <button id="btnClear" class="btn danger">Limpar</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="panel">
+      <section class="card">
+        <h2>1. Assunto principal</h2>
+        <label for="subject">Tema</label>
+        <input id="subject" type="text" placeholder="Ex.: Câncer" maxlength="80" />
+
+        <label for="objectives">Objetivos de estudo</label>
+        <textarea id="objectives" rows="7" placeholder="Um objetivo por linha&#10;Ex.: Diferenciar neoplasias benignas e malignas&#10;Explicar vias da apoptose&#10;Relacionar fatores de risco"></textarea>
+        <small>O sistema usa os objetivos para criar os ramos principais.</small>
+      </section>
+
+      <section class="card">
+        <h2>2. Conteúdo que você estudou</h2>
+        <label for="knowledge">Cole suas anotações</label>
+        <textarea id="knowledge" rows="14" placeholder="Cole aqui tudo o que você sabe sobre o assunto. Pode usar frases, tópicos, setas, dois-pontos ou linhas separadas."></textarea>
+        <small>O gerador procura relações de causa, classificação, função, exemplo, consequência, composição e processo.</small>
+      </section>
+
+      <section class="card rules-card">
+        <h2>Regras aplicadas</h2>
+        <ul>
+          <li>Máximo de 4 palavras por caixa.</li>
+          <li>As caixas são ligadas por verbos.</li>
+          <li>Um verbo pode ligar mais de um conceito.</li>
+          <li>Os ramos seguem os objetivos de estudo.</li>
+          <li>Os conceitos permanecem editáveis após gerar.</li>
+        </ul>
+      </section>
+
+      <button id="btnGenerate" class="btn primary full">Gerar mapa automaticamente</button>
+    </aside>
+
+    <section class="workspace-wrap">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button id="btnAddNode" class="btn ghost">+ Conceito</button>
+          <button id="btnAddLink" class="btn ghost">+ Ligação</button>
+          <button id="btnOrganize" class="btn ghost">Organizar</button>
+        </div>
+        <div class="toolbar-right">
+          <button id="btnZoomOut" class="btn ghost">−</button>
+          <span id="zoomLabel">100%</span>
+          <button id="btnZoomIn" class="btn ghost">+</button>
+          <button id="btnExport" class="btn primary">Exportar PNG</button>
+        </div>
+      </div>
+
+      <div id="workspace" class="workspace">
+        <div id="canvas" class="canvas">
+          <svg id="linksLayer" class="links-layer"></svg>
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">↗</div>
+            <h3>Seu mapa aparecerá aqui</h3>
+            <p>Preencha o assunto, os objetivos e o conteúdo estudado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="linkDialog">
+    <form method="dialog" class="dialog-card">
+      <h3>Nova ligação</h3>
+      <label>Origem</label>
+      <select id="linkFrom"></select>
+      <label>Verbo de ligação</label>
+      <input id="linkVerb" placeholder="Ex.: causa, apresenta, resulta em" maxlength="40" />
+      <label>Destino</label>
+      <select id="linkTo"></select>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn ghost">Cancelar</button>
+        <button id="confirmLink" value="default" class="btn primary">Adicionar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
